@@ -56,7 +56,7 @@ jobs:
   texts:
     name: Integration Texts
     if: github.event_name != 'pull_request' && github.repository_owner == 'actions-fyi'
-    runs-on: ubuntu-24.04 # Runs only its own shell steps; nothing from the pull request runs here
+    runs-on: ubuntu-26.04 # Runs only its own shell steps; nothing from the pull request runs here
     permissions: {}
     steps:
       - name: Write Texts
@@ -116,7 +116,7 @@ jobs:
     name: Integration Results
     if: github.event_name != 'pull_request' && github.repository_owner == 'actions-fyi'
     needs: integration
-    runs-on: ubuntu-24.04 # Runs only its own shell steps; nothing from the pull request runs here
+    runs-on: ubuntu-26.04 # Runs only its own shell steps; nothing from the pull request runs here
     permissions: {}
     steps:
       - name: Check Outputs
