@@ -12,10 +12,18 @@ interface:
   outputs: {}
 calls:
   - job: triage
-    uses: actions-fyi/shared-workflows/.github/workflows/_triage.yml@v4.3.0
+    uses: actions-fyi/shared-workflows/.github/workflows/_triage.yml@v5.1.0
+    with:
+      api-format: ${{ vars.LLM_API_FORMAT }}
+      base-url: ${{ vars.LLM_BASE_URL }}
+      federation-organization-id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+      federation-rule-id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+      federation-service-account-id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+      federation-workspace-id: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+      model: ${{ vars.LLM_MODEL }}
     secrets:
       CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
       CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
-      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
       PROMPT_GUARD_CLIENT_ID: ${{ secrets.PROMPT_GUARD_CLIENT_ID }}
 consumers: []
