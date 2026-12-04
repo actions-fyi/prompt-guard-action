@@ -11,7 +11,7 @@ jobs:
     name: Record
     # Not in a fork: it only starts listeners, which skip in forks.
     if: github.repository_owner == 'actions-fyi'
-    runs-on: ubuntu-24.04 # Runs only its own shell steps; nothing from the pull request runs here
+    runs-on: ubuntu-26.04 # Runs only its own shell steps; nothing from the pull request runs here
     permissions: {}
     concurrency:
       group: pr-event-${{ github.event.pull_request.number }}
