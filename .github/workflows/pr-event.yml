@@ -11,9 +11,8 @@ jobs:
     name: Record
     # Not in a fork: it only starts listeners, which skip in forks.
     if: github.repository_owner == 'actions-fyi'
-    runs-on: ubuntu-24.04-firewall
-    permissions:
-      contents: read # The egress firewall reads .github/egress-firewall.yaml with this token
+    runs-on: ubuntu-24.04 # Runs only its own shell steps; nothing from the pull request runs here
+    permissions: {}
     concurrency:
       group: pr-event-${{ github.event.pull_request.number }}
       cancel-in-progress: true
