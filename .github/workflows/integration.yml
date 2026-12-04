@@ -56,9 +56,8 @@ jobs:
   texts:
     name: Integration Texts
     if: github.event_name != 'pull_request' && github.repository_owner == 'actions-fyi'
-    runs-on: ubuntu-24.04-firewall
-    permissions:
-      contents: read # The egress firewall reads .github/egress-firewall.yaml with this token
+    runs-on: ubuntu-24.04 # Runs only its own shell steps; nothing from the pull request runs here
+    permissions: {}
     steps:
       - name: Write Texts
         run: |
@@ -117,9 +116,8 @@ jobs:
     name: Integration Results
     if: github.event_name != 'pull_request' && github.repository_owner == 'actions-fyi'
     needs: integration
-    runs-on: ubuntu-24.04-firewall
-    permissions:
-      contents: read # The egress firewall reads .github/egress-firewall.yaml with this token
+    runs-on: ubuntu-24.04 # Runs only its own shell steps; nothing from the pull request runs here
+    permissions: {}
     steps:
       - name: Check Outputs
         env:
