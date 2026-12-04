@@ -11,11 +11,22 @@ interface:
   inputs: {}
   outputs: {}
 calls:
-  - job: metadata
-    uses: actions-fyi/shared-workflows/.github/workflows/_pr-metadata.yml@v4.3.0
+  - job: labels
+    uses: actions-fyi/shared-workflows/.github/workflows/_title-labels.yml@v5.1.0
+  - job: level
+    uses: actions-fyi/shared-workflows/.github/workflows/_title-level.yml@v5.1.0
     secrets:
       CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
       CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       PROMPT_GUARD_CLIENT_ID: ${{ secrets.PROMPT_GUARD_CLIENT_ID }}
+  - job: metadata
+    uses: actions-fyi/shared-workflows/.github/workflows/_pr-metadata.yml@v5.1.0
+    secrets:
+      CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+      CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      PROMPT_GUARD_CLIENT_ID: ${{ secrets.PROMPT_GUARD_CLIENT_ID }}
+  - job: rerun
+    uses: actions-fyi/shared-workflows/.github/workflows/_metadata-rerun.yml@v5.1.0
 consumers: []
