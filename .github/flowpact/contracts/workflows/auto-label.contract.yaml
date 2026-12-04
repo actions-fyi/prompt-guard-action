@@ -12,7 +12,7 @@ interface:
   outputs: {}
 calls:
   - job: triage
-    uses: actions-fyi/shared-workflows/.github/workflows/_triage.yml@v5.1.0
+    uses: actions-fyi/shared-workflows/.github/workflows/_triage.yml@v5.2.0
     with:
       api-format: ${{ vars.LLM_API_FORMAT }}
       base-url: ${{ vars.LLM_BASE_URL }}

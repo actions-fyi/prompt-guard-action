@@ -12,5 +12,5 @@ interface:
   outputs: {}
 calls:
   - job: zizmor
-    uses: actions-fyi/shared-workflows/.github/workflows/_zizmor.yml@v5.1.0
+    uses: actions-fyi/shared-workflows/.github/workflows/_zizmor.yml@v5.2.0
 consumers: []
