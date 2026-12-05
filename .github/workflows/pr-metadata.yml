@@ -2,7 +2,10 @@ name: PR Metadata
 # Lint Metadata is the org ruleset workflow that checks the title. Its runs on pull requests start
 # this listener, which runs with the secrets and a write token, for fork pull requests too. A
 # workflow_run trigger matches workflows by name, not by file, so that workflow keeps a full name
-# of its own instead of the bare Lint.
+# of its own instead of the bare Lint. "Check Metadata" is its old name, and it stays: in a
+# repository where Lint Metadata ran before its rename, a workflow_run trigger only matches it by
+# its old name, though its runs, and the event the jobs below test, show the new one. See
+# actions-fyi/.github#127.
 #
 # A title edit starts no run of Lint Metadata, so the same listener also follows Relay Title Edit,
 # title-edit.yml, which runs on edited pull requests, where the rerun job re-runs Lint Metadata when
@@ -21,7 +24,7 @@ name: PR Metadata
 # pushes and are named Test, as are other checks, doesn't start it.
 on:
   workflow_run:
-    workflows: ["Lint Metadata", "Relay Title Edit", "Test Go", "Test TypeScript"]
+    workflows: ["Lint Metadata", "Check Metadata", "Relay Title Edit", "Test Go", "Test TypeScript"]
     types: [completed]
 
 permissions: {}
@@ -40,7 +43,7 @@ jobs:
       id-token: write # Log in to OpenBao for Prompt Guard
       issues: write # Read the repository's labels, label the pull request, and escalate a flag
       pull-requests: write # Read the pull request; apply the title, labels and description
-    uses: actions-fyi/shared-workflows/.github/workflows/_pr-metadata.yml@v5.2.0
+    uses: actions-fyi/shared-workflows/.github/workflows/_pr-metadata.yml@v5.5.0
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       PROMPT_GUARD_CLIENT_ID: ${{ secrets.PROMPT_GUARD_CLIENT_ID }}
@@ -58,7 +61,7 @@ jobs:
     # What the rerun job of _metadata-rerun.yml declares; a called job can't get more.
     permissions:
       actions: write # Read the relay run's jobs; re-run the Lint Metadata runs
-    uses: actions-fyi/shared-workflows/.github/workflows/_metadata-rerun.yml@v5.2.0
+    uses: actions-fyi/shared-workflows/.github/workflows/_metadata-rerun.yml@v5.5.0
 
   labels:
     name: Labels
@@ -72,7 +75,7 @@ jobs:
     permissions:
       issues: write # Read the repository's labels; add and remove labels
       pull-requests: write # Read the pull request; label it
-    uses: actions-fyi/shared-workflows/.github/workflows/_title-labels.yml@v5.2.0
+    uses: actions-fyi/shared-workflows/.github/workflows/_title-labels.yml@v5.5.0
 
   level:
     name: Title Level
@@ -93,7 +96,7 @@ jobs:
       id-token: write # Log in to OpenBao for Prompt Guard
       issues: write # Escalate a flag; add and remove labels
       pull-requests: write # Read the pull request; apply the title; label it
-    uses: actions-fyi/shared-workflows/.github/workflows/_title-level.yml@v5.2.0
+    uses: actions-fyi/shared-workflows/.github/workflows/_title-level.yml@v5.5.0
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       PROMPT_GUARD_CLIENT_ID: ${{ secrets.PROMPT_GUARD_CLIENT_ID }}
