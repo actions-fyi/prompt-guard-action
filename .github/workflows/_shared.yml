@@ -164,7 +164,8 @@ jobs:
     # 2.336.0 and refuses the `uses: $/` step below (github-early-access/actions-native-egress-
     # firewall#39). Once it can run there, the job needs contents: read for the firewall to read
     # .github/egress-firewall.yaml, and must list TEI and OpenBao's hosts there.
-    runs-on: ubuntu-latest
+    # A private or internal repository runs this on BuildPulse's runner.
+    runs-on: ${{ github.event.repository.private && 'bp-ubuntu-latest-x64-1x' || 'ubuntu-latest' }}
     # Runs that escalate to the repository's one open issue wait for each other, so that two runs
     # flagging at once can't both find no issue and both open one. A group belongs to the
     # repository the run is in, which for a caller is the caller's, where the issue is. Runs with a

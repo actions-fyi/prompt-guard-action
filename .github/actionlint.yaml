@@ -7,9 +7,12 @@
 #
 # ubuntu-24.04-firewall is GitHub's egress firewall runner (technical preview): a GitHub-hosted
 # label that actionlint doesn't know yet, so it's declared here as if it were self-hosted.
+#
+# The bp- labels are BuildPulse's runners, which jobs use in private and internal repositories.
 self-hosted-runner:
   labels:
     - ubuntu-24.04-firewall
+    - bp-ubuntu-latest-x64-1x
 paths:
   .github/workflows/_shared.yml:
     ignore:
