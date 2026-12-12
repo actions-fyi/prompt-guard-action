@@ -34,6 +34,7 @@ allow:
   # repositories' Go configuration, not Harden-Runner's records
   - proxy.golang.org # module proxy, toolchains included
   - sum.golang.org # checksum database
+  - vuln.go.dev # Go vulnerability database: _go.yml's vulncheck job
   # Claude: the review, triage, metadata, explain and screen jobs
   - claude.ai # Claude Code's installer
   - downloads.claude.ai # Claude Code's binary
