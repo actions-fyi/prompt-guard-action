@@ -12,5 +12,5 @@ interface:
   outputs: {}
 calls:
   - job: title-edit
-    uses: actions-fyi/shared-workflows/.github/workflows/_title-edit.yml@v5.6.0
+    uses: actions-fyi/shared-workflows/.github/workflows/_title-edit.yml@v7.0.0
 consumers: []
