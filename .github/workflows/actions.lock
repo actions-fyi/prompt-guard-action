@@ -24,6 +24,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
     '.github/workflows/title-edit.yml': []
+    '.github/workflows/vulncheck.yml': []
     '.github/workflows/workflow-sync.yml': []
     '.github/workflows/zizmor.yml': []
 dependencies:
